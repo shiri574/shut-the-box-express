@@ -9,3 +9,4 @@
 
 Rules: ROLL throws two dice. Click open tiles whose sum equals the roll and they close.
 BACK un-picks the last tile (or undoes the last closed move). The score at the top-left is the sum of open tiles.
+# shut-the-box-express
