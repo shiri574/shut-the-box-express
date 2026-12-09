@@ -1,0 +1,68 @@
+name: Integration Deploy and Release
+
+on:
+  push:
+    branches:
+      - dev
+
+permissions: 
+  contents: write
+
+jobs:
+    integration-test:
+      name: Integration Test
+      runs-on: ubuntu-latest
+
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+
+        - name: Set up Node.js
+          uses: actions/setup-node@v4
+          with:
+            node-version: '20'
+            cache: 'npm'
+
+        - name: Install dependencies
+          run: npm ci
+
+        - name: Run integration tests
+          run: node --test integration.test.js
+
+    deploy-dev:
+      name: Deploy to Dev
+      needs: integration-test
+      runs-on: ubuntu-latest
+      environment: Dev
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+        
+        - name: Log in to Docker Hub
+          uses: docker/login-action@v3
+          with:
+            username: ${{ vars.DOCKER_USER }}
+            password: ${{ secrets.DOCKERHUB_TOKEN }}
+        
+        - name: Build and push Docker image
+          uses: docker/build-push-action@v6
+          with:
+            context: .
+            push: true
+            tags: ${{ vars.DOCKER_USER }}/${{ vars.IMAGE_NAME }}:${{vars.image_tag}}
+
+    release:
+      name: Release
+      needs: deploy-dev
+      runs-on: ubuntu-latest
+      steps:
+
+        - name: Create GitHub release
+          uses: softprops/action-gh-release@v2
+          with:
+            tag_name: v2.0.${{ github.run_number }}
+            generate_release_notes: true
+
+
+
+    

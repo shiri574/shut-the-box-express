@@ -43,6 +43,10 @@ app.post('/api/best', (req, res) => {
   res.json({ best });
 });
 
-app.listen(PORT, () => {
-  console.log(`Shut the Box running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Shut the Box running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app; 
