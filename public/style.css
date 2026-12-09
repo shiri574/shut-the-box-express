@@ -6,7 +6,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ff8274;
+  background: #a7e29b;
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -70,8 +70,8 @@ body {
 .tile {
   width: 45px;
   height: 62px;
-  border: 1px solid #ce6f9f;
-  background: #f3adea;
+  border: 1px solid #6bab78;
+  background: #a9e5b9;
   font-size: 18px;
   color: #000;
   cursor: pointer;
