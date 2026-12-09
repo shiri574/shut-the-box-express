@@ -26,7 +26,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ vars.DOCKER_USERNAME }}/${{ vars.IMAGE_NAME }}:${{vars.image_tag}}
+          tags: ${{ vars.DOCKER_USER }}/${{ vars.IMAGE_NAME }}:${{vars.image_tag}}
 
   deploy-prod:
     if: github.ref == 'refs/heads/main'
